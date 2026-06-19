@@ -1,0 +1,32 @@
+# Development compose: mount source and enable uvicorn hot reload.
+#
+#   docker compose -f docker-compose.dev.yml up --build
+#
+services:
+  openclaw-minicpm-adapter:
+    build:
+      context: .
+    image: openclaw-minicpm-adapter:dev
+    container_name: openclaw-minicpm-adapter-dev
+    command:
+      - "uv"
+      - "run"
+      - "openclaw-minicpm-adapter"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8099"
+      - "--reload"
+    ports:
+      - "${ADAPTER_PORT:-8099}:8099"
+    env_file:
+      - .env
+    environment:
+      ADAPTER_HOST: "0.0.0.0"
+      ADAPTER_PORT: "8099"
+      MINICPM_GATEWAY_URL: "${MINICPM_GATEWAY_URL:-https://host.docker.internal:8006}"
+    volumes:
+      - ./src:/app/src:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

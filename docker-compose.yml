@@ -1,0 +1,40 @@
+services:
+  openclaw-minicpm-adapter:
+    build:
+      context: .
+    image: openclaw-minicpm-adapter:dev
+    container_name: openclaw-minicpm-adapter
+    ports:
+      - "${ADAPTER_PORT:-8099}:8099"
+    environment:
+      ADAPTER_HOST: "0.0.0.0"
+      ADAPTER_PORT: "8099"
+      API_KEY: "${API_KEY:-}"
+      MINICPM_GATEWAY_URL: "${MINICPM_GATEWAY_URL:-https://host.docker.internal:8006}"
+      MINICPM_TLS_VERIFY: "${MINICPM_TLS_VERIFY:-false}"
+      REALTIME_MODEL: "${REALTIME_MODEL:-openbmb/MiniCPM-o-4_5}"
+      MINICPM_BACKEND: "${MINICPM_BACKEND:-bf16}"
+      MINICPM_SYSTEM_PROMPT: "${MINICPM_SYSTEM_PROMPT:-你是 OpenClaw Discord 语音频道里的实时语音助手。请用自然、清楚的中文口语回答。默认简洁直接，复杂问题可以适当展开，但避免长篇大论。}"
+      OPENCLAW_INPUT_SAMPLE_RATE: "${OPENCLAW_INPUT_SAMPLE_RATE:-24000}"
+      OPENCLAW_OUTPUT_SAMPLE_RATE: "${OPENCLAW_OUTPUT_SAMPLE_RATE:-24000}"
+      MINICPM_INPUT_SAMPLE_RATE: "${MINICPM_INPUT_SAMPLE_RATE:-16000}"
+      MINICPM_OUTPUT_SAMPLE_RATE: "${MINICPM_OUTPUT_SAMPLE_RATE:-24000}"
+      MAX_WS_MESSAGE_MB: "${MAX_WS_MESSAGE_MB:-64}"
+      OUTPUT_PREBUFFER_MS: "${OUTPUT_PREBUFFER_MS:-240}"
+      OUTPUT_AUDIO_CHUNK_MS: "${OUTPUT_AUDIO_CHUNK_MS:-100}"
+      OUTPUT_AUDIO_PACE: "${OUTPUT_AUDIO_PACE:-false}"
+      RESPONSE_FINISH_DELAY_MS: "${RESPONSE_FINISH_DELAY_MS:-3000}"
+      INPUT_PACING: "${INPUT_PACING:-true}"
+      INPUT_FRAME_MS: "${INPUT_FRAME_MS:-40}"
+      INPUT_MAX_BUFFER_MS: "${INPUT_MAX_BUFFER_MS:-2000}"
+      INPUT_SILENCE_TAIL_MS: "${INPUT_SILENCE_TAIL_MS:-10000}"
+      INPUT_SESSION_IDLE_MS: "${INPUT_SESSION_IDLE_MS:-180000}"
+      MAX_RESPONSE_AUDIO_MS: "${MAX_RESPONSE_AUDIO_MS:-0}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"

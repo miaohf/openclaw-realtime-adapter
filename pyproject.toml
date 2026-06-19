@@ -1,0 +1,26 @@
+[project]
+name = "openclaw-minicpm-realtime-adapter"
+version = "0.1.0"
+description = "OpenAI Realtime-compatible adapter for OpenClaw and MiniCPM-o-Demo audio duplex"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "numpy",
+  "uvicorn[standard]",
+  "websockets",
+]
+
+[project.scripts]
+openclaw-minicpm-adapter = "openclaw_minicpm_adapter.server:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
